@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/ZONE-Zoyra/',
+    base: '/CardFlow/',
     plugins: [
       react(),
       tailwindcss(),
