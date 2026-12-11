@@ -1,0 +1,6 @@
+{
+  "name": "Ding: International Mobile Top-Up",
+  "description": "Send instant international mobile recharge, data bundles, digital gift cards, and travel eSIM plans across 150+ countries and 700+ operators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

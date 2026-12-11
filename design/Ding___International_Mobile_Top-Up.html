@@ -1,0 +1,1655 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ding: International Mobile Recharge, Mobile Top-Up Online</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a17232346ce27431===../../design-systems/ding/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ding-lime': '#C7F258',
+        'ding-lime-ink': '#00323D',
+        'light-primary': '#00323D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#004A59',
+        'light-on-primary-container': '#80B9CA',
+        'light-secondary': '#4E6700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7F258',
+        'light-on-secondary-container': '#00323D',
+        'light-tertiary': '#482401',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#633913',
+        'light-on-tertiary-container': '#DFA374',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D7DBDA',
+        'light-surface-bright': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEED',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DCE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787B',
+        'light-outline-variant': '#C0C8CB',
+        'light-inverse-surface': '#2D3131',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#97CFE1',
+        'dark-primary': '#97CFE1',
+        'dark-on-primary': '#003641',
+        'dark-primary-container': '#004A59',
+        'dark-on-primary-container': '#80B9CA',
+        'dark-secondary': '#ACD53D',
+        'dark-on-secondary': '#273500',
+        'dark-secondary-container': '#80A500',
+        'dark-on-secondary-container': '#273500',
+        'dark-tertiary': '#F8B989',
+        'dark-on-tertiary': '#4C2702',
+        'dark-tertiary-container': '#633913',
+        'dark-on-tertiary-container': '#DFA374',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#C0C8CB',
+        'dark-outline': '#8A9295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3131',
+        'dark-inverse-primary': '#2B6675',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <!-- Ding Wordmark -->
+          <button type="button" data-view="home" class="nav-view-btn flex items-center gap-gutter-sm text-light-on-primary">
+            <span class="w-9 h-9 rounded-full bg-ding-lime text-ding-lime-ink flex items-center justify-center font-display font-extrabold text-headline-md">d</span>
+            <span class="font-display text-headline-md font-extrabold tracking-tight">ding</span>
+          </button>
+
+          <!-- Primary Nav Links -->
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <button type="button" data-view="home" data-i18n="nav_topup" class="nav-view-btn font-label text-label-lg text-ding-lime transition-colors duration-state-change ease-state-change">Send top-up</button>
+            <button type="button" data-view="countries" data-i18n="nav_countries" class="nav-view-btn font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">Countries</button>
+            <button type="button" data-view="promotions" data-i18n="nav_promos" class="nav-view-btn font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">Promotions</button>
+            <button type="button" data-view="giftcards" class="nav-view-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-i18n="nav_giftcards">Gift cards</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-sm">New</span>
+            </button>
+            <button type="button" data-view="esim" class="nav-view-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+              <span>eSIM</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-sm">New</span>
+            </button>
+            <button type="button" data-view="help" data-i18n="nav_help" class="nav-view-btn font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change ease-state-change">Help</button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary border border-light-on-primary-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">language</span>
+            <select id="lang-select" aria-label="Language" class="bg-transparent border-0 text-light-on-primary font-label text-label-sm focus:ring-0 p-0 pr-4 cursor-pointer">
+              <option value="EN" class="text-light-on-surface">EN</option>
+              <option value="AM" class="text-light-on-surface">አማርኛ</option>
+              <option value="ES" class="text-light-on-surface">Español</option>
+              <option value="FR" class="text-light-on-surface">Français</option>
+              <option value="AR" class="text-light-on-surface">العربية</option>
+            </select>
+          </div>
+
+          <button id="open-signin-btn" type="button" data-i18n="nav_signin" class="px-gutter-md py-gutter-sm rounded-full font-label text-label-lg text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            Sign In
+          </button>
+
+          <button id="account-nav-btn" type="button" data-view="account" hidden class="nav-view-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary border border-light-on-primary-container font-label text-label-sm hover:border-ding-lime transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-ding-lime" aria-hidden="true">account_circle</span>
+            <span id="account-nav-label">My Account</span>
+          </button>
+
+          <button type="button" data-view="home" data-scroll="topup-widget" data-i18n="nav_cta" class="nav-view-btn px-gutter-lg py-gutter-sm rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            Send top-up
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW: HOME (Send Top-Up) -->
+    <div id="view-home" class="app-view">
+
+    <!-- Hero Section -->
+    <section id="top" class="bg-light-primary text-light-on-primary py-section">
+      <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-primary-container border border-light-on-primary-container">
+            <span class="material-symbols-outlined text-[18px] text-ding-lime" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span class="font-label text-label-sm text-light-on-primary tabular-nums">Excellent 4.8 on SmartCustomer · 150+ Countries</span>
+          </div>
+
+          <h1 data-i18n="hero_title" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
+            The fastest way to send mobile top-up worldwide
+          </h1>
+
+          <p data-i18n="hero_sub" class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
+            99% of mobile recharges sent online with Ding arrive in 3 seconds. Keep loved ones connected across 700+ networks globally.
+          </p>
+
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-sm max-w-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-headline-md text-ding-lime tabular-nums">3 sec</span>
+              <span class="font-body text-body-md text-light-on-primary-container">Instant delivery</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-headline-md text-ding-lime tabular-nums">700+</span>
+              <span class="font-body text-body-md text-light-on-primary-container">Mobile operators</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-headline-md text-ding-lime tabular-nums">150+</span>
+              <span class="font-body text-body-md text-light-on-primary-container">Countries covered</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Top-Up Widget -->
+        <div id="topup-widget" class="lg:col-span-6">
+          <div class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+
+            <!-- Product Tabs -->
+            <div role="tablist" aria-label="Ding products" class="grid grid-cols-3 p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+              <button type="button" role="tab" data-product="topup" aria-selected="true" class="widget-tab py-gutter-sm px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                Top-up
+              </button>
+              <button type="button" role="tab" data-product="giftcards" aria-selected="false" class="widget-tab py-gutter-sm px-gutter-md rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                Gift cards
+              </button>
+              <button type="button" role="tab" data-product="esim" aria-selected="false" class="widget-tab py-gutter-sm px-gutter-md rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                eSIM
+              </button>
+            </div>
+
+            <!-- Interactive Form View -->
+            <div id="widget-form-view" class="flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <h2 id="widget-heading" class="font-headline text-headline-md text-light-on-surface">Ready to send a top-up?</h2>
+                <span id="operator-pill" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">
+                  Ethio Telecom
+                </span>
+              </div>
+
+              <!-- Step 1: Country + Phone Number -->
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="phone-input" class="font-label text-label-sm text-light-on-surface-variant">
+                  Select country &amp; enter phone number
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+                  <div class="sm:col-span-5 relative flex items-center">
+                    <span id="selected-flag-svg" class="absolute left-gutter-md pointer-events-none inline-flex items-center" aria-hidden="true"></span>
+                    <select id="country-select" aria-label="Country" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md pl-11 pr-gutter-md py-gutter-md focus:border-light-primary focus:ring-0">
+                      <option value="ET">Ethiopia (+251)</option>
+                      <option value="MX">Mexico (+52)</option>
+                      <option value="IN">India (+91)</option>
+                      <option value="PH">Philippines (+63)</option>
+                      <option value="SD">Sudan (+249)</option>
+                      <option value="EG">Egypt (+20)</option>
+                      <option value="NG">Nigeria (+234)</option>
+                      <option value="US">USA (+1)</option>
+                      <option value="GB">UK (+44)</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-7 relative flex items-center">
+                    <span id="dial-code-prefix" class="absolute left-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+251</span>
+                    <input id="phone-input" type="tel" value="911 234 567" placeholder="Enter number" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-body-md pl-14 pr-gutter-md py-gutter-md focus:border-light-primary focus:ring-0 tabular-nums">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2: Select Amount / Plan -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span id="amount-label" class="font-label text-label-sm text-light-on-surface-variant">Select top-up amount</span>
+                  <span id="local-preview" class="font-mono text-mono-sm text-light-secondary tabular-nums">Receives ≈ 1,290 ETB</span>
+                </div>
+                <div id="amount-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                  <button type="button" data-usd="5" class="amount-btn py-gutter-md px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low flex flex-col items-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                    <span class="font-headline text-title-md tabular-nums">$5</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant local-amt tabular-nums">645 ETB</span>
+                  </button>
+                  <button type="button" data-usd="10" aria-pressed="true" class="amount-btn py-gutter-md px-gutter-sm rounded border-2 border-light-primary bg-light-surface-variant text-light-primary flex flex-col items-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                    <span class="font-headline text-title-md tabular-nums">$10</span>
+                    <span class="font-mono text-mono-sm text-light-primary local-amt tabular-nums">1,290 ETB</span>
+                  </button>
+                  <button type="button" data-usd="20" class="amount-btn py-gutter-md px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low flex flex-col items-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                    <span class="font-headline text-title-md tabular-nums">$20</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant local-amt tabular-nums">2,580 ETB</span>
+                  </button>
+                  <button type="button" data-usd="30" class="amount-btn py-gutter-md px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low flex flex-col items-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                    <span class="font-headline text-title-md tabular-nums">$30</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant local-amt tabular-nums">5 GB Data</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3: Payment Method & Submit -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Payment method</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                  <button type="button" data-pay="Visa / Card" aria-pressed="true" class="pay-btn py-gutter-sm px-gutter-sm rounded border-2 border-light-primary bg-light-surface-variant text-light-primary font-label text-label-sm flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                    <svg class="w-6 h-4 shrink-0" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+                      <rect width="36" height="24" rx="4" fill="#1A1F71"></rect>
+                      <circle cx="22" cy="12" r="5" fill="#EB001B" fill-opacity="0.9"></circle>
+                      <circle cx="27" cy="12" r="5" fill="#F79E1B" fill-opacity="0.9"></circle>
+                      <path d="M7 15.5L8.6 8.5H10.5L8.9 15.5H7ZM13.5 8.5L11.8 15.5H10.1L11.8 8.5H13.5Z" fill="#FFFFFF"></path>
+                    </svg>
+                    <span>Card</span>
+                  </button>
+                  <button type="button" data-pay="PayPal" class="pay-btn py-gutter-sm px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M7.5 20H4.5L6.8 5H13.2C16.2 5 18 6.5 17.5 9.5C17 12.6 14.8 14 11.8 14H9.4L8.5 20H7.5Z" fill="#003087"></path>
+                      <path d="M10.5 21H8.2L10 9H15.2C17.6 9 19 10.2 18.6 12.6C18.2 15 16.4 16.2 14 16.2H11.8L11 21H10.5Z" fill="#0079C1"></path>
+                    </svg>
+                    <span>PayPal</span>
+                  </button>
+                  <button type="button" data-pay="Apple Pay" class="pay-btn py-gutter-sm px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.9-2.2-3.5zM14.3 6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"></path>
+                    </svg>
+                    <span>Apple Pay</span>
+                  </button>
+                  <button type="button" data-pay="Google Pay" class="pay-btn py-gutter-sm px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"></path>
+                      <path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.8 19.9 8.1 22 12 22z" fill="#34A853"></path>
+                      <path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.4 2 12s.4 3.2 1.1 4.6L6.4 14z" fill="#FBBC05"></path>
+                      <path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8.1 2 4.8 4.1 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z" fill="#EA4335"></path>
+                    </svg>
+                    <span>G Pay</span>
+                  </button>
+                </div>
+              </div>
+
+              <button id="send-topup-btn" type="button" class="w-full py-gutter-md px-gutter-lg rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span id="send-btn-text">Continue to Payment · $10.00</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <p class="font-label text-label-sm text-light-on-surface-variant text-center">
+                Protected by Trustwave 128-bit SSL Encryption · Instant 3-second delivery
+              </p>
+            </div>
+
+            <!-- Step 4: Card / Payment Entry View (hidden until Continue to Payment) -->
+            <div id="widget-checkout-view" hidden class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <button id="back-to-form-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                  <span>Back</span>
+                </button>
+                <span id="checkout-method-badge" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">
+                  Visa / Mastercard
+                </span>
+              </div>
+
+              <!-- Order Summary Box -->
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="checkout-summary-flag" class="inline-flex items-center shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col">
+                    <span id="checkout-summary-target" class="font-title text-title-md text-light-on-surface">+251 911 234 567</span>
+                    <span id="checkout-summary-operator" class="font-body text-body-md text-light-on-surface-variant">Ethio Telecom · 1,290 ETB</span>
+                  </div>
+                </div>
+                <span id="checkout-summary-total" class="font-display text-headline-md text-light-primary tabular-nums">$10.00</span>
+              </div>
+
+              <!-- Credit / Debit Card Form with Bybit-Style Live Virtual Card -->
+              <div id="card-fields-container" class="flex flex-col gap-gutter-md">
+                <!-- Live Virtual Card Preview -->
+                <div id="virtual-card-preview" class="rounded-md bg-light-primary text-light-on-primary p-gutter-lg flex flex-col justify-between gap-gutter-lg border border-light-primary-container">
+                  <div class="flex items-center justify-between">
+                    <!-- EMV Chip + Contactless -->
+                    <div class="flex items-center gap-gutter-sm">
+                      <svg class="w-9 h-7" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+                        <rect width="36" height="28" rx="4" fill="#D4AF37"></rect>
+                        <path d="M12 0V28M24 0V28M0 10H12M24 10H36M0 18H12M24 18H36" stroke="#8C6D1F" stroke-width="1.2"></path>
+                      </svg>
+                      <span class="material-symbols-outlined text-[20px] text-light-on-primary-container" aria-hidden="true">contactless</span>
+                    </div>
+                    <!-- Dynamic Brand Logo -->
+                    <div id="preview-card-brand-svg" class="flex items-center">
+                      <svg class="h-6 w-auto" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                        <text x="0" y="18" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" letter-spacing="1">VISA</text>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div id="preview-card-number" class="font-mono text-headline-md tracking-widest text-light-on-primary tabular-nums">
+                    4532 •••• •••• 9010
+                  </div>
+
+                  <div class="flex items-end justify-between gap-gutter-md">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-sm text-light-on-primary-container">CARD HOLDER</span>
+                      <span id="preview-card-name" class="font-label text-label-lg text-light-on-primary uppercase">MUKERA</span>
+                    </div>
+                    <div class="flex flex-col items-end">
+                      <span class="font-label text-label-sm text-light-on-primary-container">EXPIRES</span>
+                      <span id="preview-card-expiry" class="font-mono text-label-lg text-light-on-primary tabular-nums">12/28</span>
+                    </div>
+                  </div>
+                </div>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Cardholder name</span>
+                  <input id="card-name-input" type="text" placeholder="Mukera" class="rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Card number</span>
+                    <span id="card-brand-label" class="font-mono text-mono-sm text-light-primary">VISA / MC / AMEX</span>
+                  </div>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-gutter-md" aria-hidden="true">credit_card</span>
+                    <input id="card-number-input" type="text" inputmode="numeric" maxlength="19" placeholder="4532 1234 5678 9010" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant pl-11 pr-gutter-md py-gutter-sm font-mono text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+                  </div>
+                </label>
+
+                <div class="grid grid-cols-3 gap-gutter-sm">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Expiry</span>
+                    <input id="card-expiry-input" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" class="rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">CVV</span>
+                    <input id="card-cvv-input" type="password" inputmode="numeric" maxlength="4" placeholder="123" class="rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">ZIP / Postal</span>
+                    <input id="card-zip-input" type="text" maxlength="10" placeholder="20001" class="rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Express Wallet Info (shown if PayPal / Apple Pay / G Pay selected) -->
+              <div id="wallet-fields-container" hidden class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">account_balance_wallet</span>
+                <span id="wallet-fields-text" class="font-body text-body-md text-light-on-surface">Authorize instant payment with your connected wallet.</span>
+              </div>
+
+              <p id="card-error-msg" hidden class="font-label text-label-sm text-light-error">
+                Please enter a valid cardholder name, 16-digit card number, expiry (MM/YY), and CVV.
+              </p>
+
+              <button id="confirm-pay-btn" type="button" class="w-full py-gutter-md px-gutter-lg rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+                <span id="confirm-pay-text">Pay $10.00 &amp; Send Top-Up</span>
+              </button>
+            </div>
+
+            <!-- Live Delivery / Success Receipt View (hidden until submitted) -->
+            <div id="widget-receipt-view" hidden class="flex flex-col items-center text-center gap-gutter-md py-gutter-lg">
+              <div class="w-full flex justify-start">
+                <button id="receipt-back-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                  <span>Back</span>
+                </button>
+              </div>
+              <div id="receipt-icon-wrap" class="w-14 h-14 rounded-full bg-ding-lime text-ding-lime-ink flex items-center justify-center">
+                <span class="material-symbols-outlined text-[32px]" aria-hidden="true">check_circle</span>
+              </div>
+              <h3 id="receipt-title" class="font-headline text-headline-md text-light-on-surface">Top-up delivered in 2.4s!</h3>
+              <p id="receipt-desc" class="font-body text-body-md text-light-on-surface-variant max-w-sm">
+                $10.00 (1,290 ETB) has been sent to +251 911 234 567 via Ethio Telecom.
+              </p>
+              <div class="w-full rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs text-left">
+                <div class="flex justify-between font-mono text-mono-sm">
+                  <span class="text-light-on-surface-variant">Transaction ID</span>
+                  <span id="receipt-tx" class="text-light-on-surface tabular-nums">DNG-984210</span>
+                </div>
+                <div class="flex justify-between font-mono text-mono-sm">
+                  <span class="text-light-on-surface-variant">Payment</span>
+                  <span id="receipt-pay" class="text-light-on-surface">Visa / Card</span>
+                </div>
+              </div>
+              <button id="reset-widget-btn" type="button" class="w-full py-gutter-md px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                Send another top-up
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Popular Countries & Operators -->
+    <section id="countries" class="py-section bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Popular countries &amp; operators</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Select any destination to pre-fill the instant recharge form above.</p>
+          </div>
+          <span class="font-label text-label-lg text-light-primary">150+ countries · 700+ operators</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+          <button type="button" data-pick-country="ET" class="country-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-sm hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <span data-flag="ET" class="flag-slot inline-flex items-center"></span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">Ethiopia</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Ethio Telecom</span>
+            </div>
+          </button>
+
+          <button type="button" data-pick-country="MX" class="country-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-sm hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <span data-flag="MX" class="flag-slot inline-flex items-center"></span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">Mexico</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Telcel · AT&amp;T</span>
+            </div>
+          </button>
+
+          <button type="button" data-pick-country="IN" class="country-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-sm hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <span data-flag="IN" class="flag-slot inline-flex items-center"></span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">India</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Airtel · Jio</span>
+            </div>
+          </button>
+
+          <button type="button" data-pick-country="PH" class="country-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-sm hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <span data-flag="PH" class="flag-slot inline-flex items-center"></span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">Philippines</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Globe · Smart</span>
+            </div>
+          </button>
+
+          <button type="button" data-pick-country="SD" class="country-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-sm hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <span data-flag="SD" class="flag-slot inline-flex items-center"></span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">Sudan</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Zain Sudan</span>
+            </div>
+          </button>
+
+          <button type="button" data-pick-country="NG" class="country-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-sm hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <span data-flag="NG" class="flag-slot inline-flex items-center"></span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">Nigeria</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">MTN · Airtel</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Send a Top-Up in 3 Quick Steps -->
+    <section id="how-it-works" class="py-section bg-light-surface-container-low border-y border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">How to send a top-up online</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Three quick steps on any device, received in under 3 seconds.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-ding-lime text-ding-lime-ink flex items-center justify-center font-headline text-title-md">1</div>
+            <h3 class="font-headline text-title-md text-light-on-surface">Select country &amp; number</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Choose the destination country and enter the prepaid phone number you want to recharge.</p>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-ding-lime text-ding-lime-ink flex items-center justify-center font-headline text-title-md">2</div>
+            <h3 class="font-headline text-title-md text-light-on-surface">Pick credit or data plan</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Select an airtime amount or mobile data bundle with transparent local currency conversion.</p>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-ding-lime text-ding-lime-ink flex items-center justify-center font-headline text-title-md">3</div>
+            <h3 class="font-headline text-title-md text-light-on-surface">Pay &amp; deliver in 3 seconds</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Pay safely with Card, PayPal, Apple Pay, or Google Pay. The recharge arrives instantly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get the Ding App + dingVIP -->
+    <section class="py-section bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            dingVIP · Earn points on every top-up
+          </span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Top-up wherever, whenever</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Get the Ding App for the fastest, easiest way to top-up any phone, schedule auto top-ups every 7, 14, or 30 days, and unlock exclusive dingVIP discounts.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#topup-widget" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">phone_iphone</span>
+              <span>iOS App Store</span>
+            </a>
+            <a href="#topup-widget" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shop</span>
+              <span>Google Play</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrByiPKOB_SBW9z4R1kMYW2yxGmCw-i73YhFUoEpk13kOd4szRksMxX3JVcpxNLNew4yV3tt1oTOU6CXvz6asD05b9qF5q0lHJHgE6PMnN9dRSYkvqcmtq-y9UUF1EhpM_vEu5TB4trzdjeDdxl8ALL02RUZfskPQ_ZvSiQ6hWrq-7Z6DI6Qp8m3swsOtOSrmMi-4oA0Oxz-WcO_kqRFWgWWlatB6nMAO9Flmr3IWaBwR2rS4O-IB_h7QZFj" alt="Ding mobile app interface preview" class="w-full h-72 object-cover" data-stitch-original-src="f6affd7faf1aa5c6===../../images/ding_app_showcase.jpg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-[900px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <h2 class="font-headline text-headline-lg text-light-on-surface text-center">Have a question about sending mobile recharge with Ding?</h2>
+
+        <div class="divide-y divide-light-outline-variant rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <button type="button" aria-expanded="true" aria-controls="faq-1" class="faq-toggle w-full flex items-center justify-between gap-gutter-md text-left">
+              <span class="font-title text-title-md text-light-on-surface">What is Ding?</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_less</span>
+            </button>
+            <p id="faq-1" class="font-body text-body-md text-light-on-surface-variant">
+              Ding is the world&#39;s leading international mobile top-up platform. You can buy mobile top-ups for your own phone or send a prepaid mobile recharge online to someone else in over 150 countries.
+            </p>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <button type="button" aria-expanded="false" aria-controls="faq-2" class="faq-toggle w-full flex items-center justify-between gap-gutter-md text-left">
+              <span class="font-title text-title-md text-light-on-surface">Can I also send data?</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_more</span>
+            </button>
+            <p id="faq-2" hidden class="font-body text-body-md text-light-on-surface-variant">
+              Yes, you can recharge data to any mobile number with Ding—either by sending a dedicated MB/GB data bundle or regular credit that can be used for data.
+            </p>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <button type="button" aria-expanded="false" aria-controls="faq-3" class="faq-toggle w-full flex items-center justify-between gap-gutter-md text-left">
+              <span class="font-title text-title-md text-light-on-surface">Can I pay with credit card, PayPal, or Apple Pay?</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_more</span>
+            </button>
+            <p id="faq-3" hidden class="font-body text-body-md text-light-on-surface-variant">
+              Yes, we support all major payment methods including Visa, Mastercard, American Express, PayPal, Apple Pay, and Google Pay.
+            </p>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <button type="button" aria-expanded="false" aria-controls="faq-4" class="faq-toggle w-full flex items-center justify-between gap-gutter-md text-left">
+              <span class="font-title text-title-md text-light-on-surface">Can I also buy gift cards and eSIMs online?</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_more</span>
+            </button>
+            <p id="faq-4" hidden class="font-body text-body-md text-light-on-surface-variant">
+              Yes! Switch to the Gift cards or eSIM tab in the widget above to send instant digital gift cards or connect in 190+ countries with a Ding eSIM.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <!-- END VIEW: HOME -->
+
+    <!-- VIEW: COUNTRIES DIRECTORY -->
+    <section id="view-countries" hidden class="app-view py-section bg-light-surface flex-1">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <button type="button" class="back-nav-btn self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </button>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">150+ Countries · 700+ Operators</span>
+            <h1 class="font-display text-headline-lg text-light-on-surface">Send mobile top-up worldwide</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Search by country or operator and click any card to start an instant recharge.</p>
+          </div>
+          <div class="w-full md:w-80 relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-gutter-md" aria-hidden="true">search</span>
+            <input id="country-search-input" type="text" placeholder="Search country or operator..." class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-region="all" aria-pressed="true" class="region-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All Regions</button>
+          <button type="button" data-region="africa" class="region-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">Africa</button>
+          <button type="button" data-region="americas" class="region-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">Americas</button>
+          <button type="button" data-region="asia" class="region-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">Asia</button>
+          <button type="button" data-region="europe" class="region-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">Europe</button>
+        </div>
+
+        <div id="directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <button type="button" data-pick-country="ET" data-region="africa" data-search="ethiopia ethio telecom safaricom +251" class="dir-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span data-flag="ET" class="flag-slot inline-flex items-center"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Ethiopia</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Ethio Telecom · Safaricom</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-sm">+251</span>
+          </button>
+
+          <button type="button" data-pick-country="MX" data-region="americas" data-search="mexico telcel att movistar +52" class="dir-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span data-flag="MX" class="flag-slot inline-flex items-center"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Mexico</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Telcel · AT&amp;T · Movistar</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">+52</span>
+          </button>
+
+          <button type="button" data-pick-country="IN" data-region="asia" data-search="india airtel jio vi +91" class="dir-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span data-flag="IN" class="flag-slot inline-flex items-center"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">India</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Airtel · Jio · Vi</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">+91</span>
+          </button>
+
+          <button type="button" data-pick-country="PH" data-region="asia" data-search="philippines globe smart tnt +63" class="dir-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span data-flag="PH" class="flag-slot inline-flex items-center"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Philippines</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Globe · Smart · TNT</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">+63</span>
+          </button>
+
+          <button type="button" data-pick-country="SD" data-region="africa" data-search="sudan zain mtn sudani +249" class="dir-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span data-flag="SD" class="flag-slot inline-flex items-center"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Sudan</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Zain Sudan · MTN</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">+249</span>
+          </button>
+
+          <button type="button" data-pick-country="EG" data-region="africa" data-search="egypt vodafone orange etisalat +20" class="dir-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span data-flag="EG" class="flag-slot inline-flex items-center"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Egypt</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Vodafone · Orange</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">+20</span>
+          </button>
+
+          <button type="button" data-pick-country="NG" data-region="africa" data-search="nigeria mtn airtel glo +234" class="dir-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span data-flag="NG" class="flag-slot inline-flex items-center"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Nigeria</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">MTN · Airtel · Glo</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">+234</span>
+          </button>
+
+          <button type="button" data-pick-country="US" data-region="americas" data-search="usa united states att tmobile verizon +1" class="dir-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span data-flag="US" class="flag-slot inline-flex items-center"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">United States</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">AT&amp;T · T-Mobile · Cricket</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">+1</span>
+          </button>
+
+          <button type="button" data-pick-country="GB" data-region="europe" data-search="uk united kingdom ee vodafone o2 +44" class="dir-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span data-flag="GB" class="flag-slot inline-flex items-center"></span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">United Kingdom</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">EE · Vodafone · O2</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">+44</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PROMOTIONS -->
+    <section id="view-promotions" hidden class="app-view py-section bg-light-surface flex-1">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <button type="button" class="back-nav-btn self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-sm">Live Operator Bonuses</span>
+          <h1 class="font-display text-headline-lg text-light-on-surface">Exclusive Ding Promotions</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Claim bonus airtime and data offers directly into your next top-up.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-light-primary text-light-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-sm">+50% Bonus Data</span>
+              <h2 class="font-headline text-headline-md">Ethiopia · Ethio Telecom</h2>
+              <p class="font-body text-body-md text-light-on-primary-container">Send $10 or more to Ethiopia and your recipient automatically gets 50% extra mobile data.</p>
+            </div>
+            <button type="button" data-pick-country="ET" class="promo-claim-btn w-full py-gutter-md rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-lg hover:opacity-90">
+              Send to Ethiopia
+            </button>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">2x Credit Weekend</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Mexico · Telcel &amp; AT&amp;T</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Double airtime balance on recharges of $20+ sent before Sunday midnight.</p>
+            </div>
+            <button type="button" data-pick-country="MX" class="promo-claim-btn w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Send to Mexico
+            </button>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Free 2 GB Bonus</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface">India · Airtel &amp; Jio</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Instant 2 GB high-speed 5G data added to any unlimited pack recharge.</p>
+            </div>
+            <button type="button" data-pick-country="IN" class="promo-claim-btn w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Send to India
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: GIFT CARDS STORE -->
+    <section id="view-giftcards" hidden class="app-view py-section bg-light-surface flex-1">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <button type="button" class="back-nav-btn self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-sm">New · Instant Digital Codes</span>
+          <h1 class="font-display text-headline-lg text-light-on-surface">Send Digital Gift Cards Worldwide</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Choose a brand below to send an instant redeemable code via email or SMS.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span></span>
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface">Amazon Gift Card</h2>
+                  <span class="font-body text-body-md text-light-on-surface-variant">$10 – $100 · Global</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-giftcard="Amazon Gift Card ($25)" class="buy-giftcard-btn w-full py-gutter-sm rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-lg hover:opacity-90">
+              Buy $25 Code
+            </button>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></span>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">Google Play Card</h2>
+                <span class="font-body text-body-md text-light-on-surface-variant">$10 – $50 · Instant Code</span>
+              </div>
+            </div>
+            <button type="button" data-giftcard="Google Play ($15)" class="buy-giftcard-btn w-full py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Buy $15 Code
+            </button>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">local_taxi</span></span>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">Uber &amp; Uber Eats</h2>
+                <span class="font-body text-body-md text-light-on-surface-variant">$15 – $100 · Rides &amp; Food</span>
+              </div>
+            </div>
+            <button type="button" data-giftcard="Uber Gift Card ($25)" class="buy-giftcard-btn w-full py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Buy $25 Code
+            </button>
+          </article>
+        </div>
+
+        <div id="giftcard-confirmation" hidden class="rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check_circle</span>
+            <span id="giftcard-confirm-text" class="font-label text-label-lg">Gift card code generated!</span>
+          </div>
+          <span id="giftcard-code" class="font-mono text-mono-sm bg-light-surface-container-lowest px-gutter-md py-gutter-xs rounded">DNG-GIFT-8821</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: eSIM PLANS -->
+    <section id="view-esim" hidden class="app-view py-section bg-light-surface flex-1">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <button type="button" class="back-nav-btn self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-sm">190+ Countries · No Physical SIM</span>
+          <h1 class="font-display text-headline-lg text-light-on-surface">Ding Travel eSIM Data Plans</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Install via QR code in seconds and stay connected abroad without roaming fees.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary">Light Trip</span>
+              <h2 class="font-display text-headline-lg text-light-on-surface tabular-nums">1 GB · $5</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Valid for 7 days · 4G/5G high-speed data · Instant QR delivery.</p>
+            </div>
+            <button type="button" data-esim="1 GB eSIM (7 Days) — $5" class="buy-esim-btn w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Activate 1 GB eSIM
+            </button>
+          </article>
+
+          <article class="h-full rounded-md bg-light-primary text-light-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-sm">Most Popular</span>
+              <h2 class="font-display text-headline-lg tabular-nums">5 GB · $20</h2>
+              <p class="font-body text-body-md text-light-on-primary-container">Valid for 30 days · Works in 190+ countries · Instant QR code.</p>
+            </div>
+            <button type="button" data-esim="5 GB Global eSIM (30 Days) — $20" class="buy-esim-btn w-full py-gutter-md rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-lg hover:opacity-90">
+              Activate 5 GB eSIM
+            </button>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary">Heavy Data</span>
+              <h2 class="font-display text-headline-lg text-light-on-surface tabular-nums">10 GB · $30</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Valid for 30 days · Hotspot enabled · 24/7 support.</p>
+            </div>
+            <button type="button" data-esim="10 GB Global eSIM (30 Days) — $30" class="buy-esim-btn w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Activate 10 GB eSIM
+            </button>
+          </article>
+        </div>
+
+        <div id="esim-confirmation" hidden class="rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">qr_code_2</span>
+            <span id="esim-confirm-text" class="font-label text-label-lg">eSIM QR Activation Ready!</span>
+          </div>
+          <span class="font-mono text-mono-sm bg-light-surface-container-lowest px-gutter-md py-gutter-xs rounded">LPA:1$ding.esim$ACTIVATE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: HELP & SUPPORT CENTRE -->
+    <section id="view-help" hidden class="app-view py-section bg-light-surface flex-1">
+      <div class="max-w-[1000px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <button type="button" class="back-nav-btn self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-headline-lg text-light-on-surface">Ding Support Centre</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Check a top-up status in real time or chat with our 24/7 support team.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+          <!-- Order Status Checker -->
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Check Top-Up Status</h2>
+            <div class="flex gap-gutter-sm">
+              <input id="status-tx-input" type="text" placeholder="e.g. DNG-984210" class="flex-1 rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-body-md text-light-on-surface">
+              <button id="check-status-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Check</button>
+            </div>
+            <p id="status-result" class="font-body text-body-md text-light-on-surface-variant">Enter any Transaction ID to verify instant delivery status.</p>
+          </div>
+
+          <!-- Interactive Live Chat -->
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Live Support Chat</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-sm">Online</span>
+            </div>
+            <div id="chat-messages" class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm max-h-48 overflow-y-auto">
+              <div class="font-body text-body-md text-light-on-surface"><strong>Ding Support:</strong> Hello! How can we help with your mobile top-up today?</div>
+            </div>
+            <div class="flex gap-gutter-sm">
+              <input id="chat-input" type="text" placeholder="Type your message..." class="flex-1 rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+              <button id="chat-send-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-lg">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: ACCOUNT & TRANSACTION HISTORY -->
+    <section id="view-account" hidden class="app-view py-section bg-light-surface flex-1">
+      <div class="max-w-[1000px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <button type="button" class="back-nav-btn self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </button>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-display text-headline-lg text-light-on-surface">My Ding Account</h1>
+            <p id="account-user-email" class="font-body text-body-md text-light-on-surface-variant">Signed in · dingVIP Member (125 pts)</p>
+          </div>
+          <button type="button" data-view="home" class="nav-view-btn px-gutter-lg py-gutter-sm rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-lg">New Top-up</button>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Recent Transactions</h2>
+          <div id="tx-history-list" class="divide-y divide-light-outline-variant">
+            <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="font-title text-title-md text-light-on-surface">🇪🇹 +251 911 234 567 · Ethio Telecom</div>
+                <div class="font-mono text-mono-sm text-light-on-surface-variant">DNG-984210 · Delivered in 2.4s</div>
+              </div>
+              <span class="font-headline text-title-md text-light-primary tabular-nums">$10.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-light-primary text-light-on-primary py-section">
+      <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-ding-lime text-ding-lime-ink flex items-center justify-center font-display font-extrabold">d</span>
+            <span class="font-display text-headline-md font-extrabold">ding</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-primary-container">
+            A little goes a long way. Protected by Trustwave. Secure 128-bit SSL Encrypted.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-light-on-primary">Products</span>
+          <button type="button" data-view="home" class="nav-view-btn text-left font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Send top-up</button>
+          <button type="button" data-view="giftcards" class="nav-view-btn text-left font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Gift cards</button>
+          <button type="button" data-view="esim" class="nav-view-btn text-left font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Global eSIM</button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-light-on-primary">Explore</span>
+          <button type="button" data-view="countries" class="nav-view-btn text-left font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Countries &amp; Operators</button>
+          <button type="button" data-view="promotions" class="nav-view-btn text-left font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Promotions</button>
+          <button type="button" data-view="help" class="nav-view-btn text-left font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Terms &amp; Privacy</button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-light-on-primary">Help</span>
+          <button type="button" data-view="help" class="nav-view-btn text-left font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Support centre</button>
+          <button type="button" data-view="help" class="nav-view-btn text-left font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Live chat</button>
+          <span class="font-mono text-mono-sm text-light-on-primary-container pt-gutter-sm">© Ezetop 2026. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Sign In / Sign Up Modal -->
+  <div id="signin-modal" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/70 flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <button id="close-signin-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </button>
+        <div class="flex p-0.5 rounded-full bg-light-surface-container border border-light-outline-variant">
+          <button type="button" data-auth-mode="signin" class="auth-mode-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">Sign In</button>
+          <button type="button" data-auth-mode="signup" class="auth-mode-tab px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">Sign Up</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 id="auth-modal-title" class="font-headline text-headline-md text-light-on-surface">Sign in to Ding</h3>
+        <p id="auth-modal-sub" class="font-body text-body-md text-light-on-surface-variant">Choose a quick sign-in method or use your email.</p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <button type="button" data-provider="Google" class="social-auth-btn w-full py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center gap-gutter-sm font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"></path>
+            <path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.8 19.9 8.1 22 12 22z" fill="#34A853"></path>
+            <path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.4 2 12s.4 3.2 1.1 4.6L6.4 14z" fill="#FBBC05"></path>
+            <path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8.1 2 4.8 4.1 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z" fill="#EA4335"></path>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <button type="button" data-provider="Apple" class="social-auth-btn w-full py-gutter-sm px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface hover:opacity-90 flex items-center justify-center gap-gutter-sm font-label text-label-lg transition-opacity duration-state-change ease-state-change">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.9-2.2-3.5zM14.3 6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"></path>
+          </svg>
+          <span>Continue with Apple</span>
+        </button>
+
+        <button type="button" data-provider="Facebook" class="social-auth-btn w-full py-gutter-sm px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center gap-gutter-sm font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#1877F2"></circle>
+            <path d="M15.1 12.6l.4-2.6h-2.5V8.3c0-.7.3-1.4 1.5-1.4h1.1V4.7s-1-.2-2-.2c-2 0-3.3 1.2-3.3 3.4V10H8v2.6h2.3v6.3h2.7v-6.3h2.1z" fill="#FFFFFF"></path>
+          </svg>
+          <span>Continue with Facebook</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="h-px flex-1 bg-light-outline-variant"></div>
+        <span class="font-label text-label-sm text-light-on-surface-variant">or email / phone</span>
+        <div class="h-px flex-1 bg-light-outline-variant"></div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Email or phone number</span>
+          <input id="signin-email-input" type="text" placeholder="you@example.com" class="rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">
+        </label>
+        <button id="signin-submit-btn" type="button" class="w-full py-gutter-md rounded-full bg-ding-lime text-ding-lime-ink font-label text-label-lg hover:opacity-90">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const countries = {
+      ET: { code: '+251', operator: 'Ethio Telecom', rate: 129, currency: 'ETB', placeholder: '911 234 567', flag: '🇪🇹' },
+      MX: { code: '+52', operator: 'Telcel Mexico', rate: 20.2, currency: 'MXN', placeholder: '55 1234 5678', flag: '🇲🇽' },
+      IN: { code: '+91', operator: 'Airtel India', rate: 84.5, currency: 'INR', placeholder: '98765 43210', flag: '🇮🇳' },
+      PH: { code: '+63', operator: 'Globe Telecom', rate: 58.1, currency: 'PHP', placeholder: '917 123 4567', flag: '🇵🇭' },
+      SD: { code: '+249', operator: 'Zain Sudan', rate: 601, currency: 'SDG', placeholder: '91 234 5678', flag: '🇸🇩' },
+      EG: { code: '+20', operator: 'Vodafone Egypt', rate: 49.5, currency: 'EGP', placeholder: '100 123 4567', flag: '🇪🇬' },
+      NG: { code: '+234', operator: 'MTN Nigeria', rate: 1620, currency: 'NGN', placeholder: '803 123 4567', flag: '🇳🇬' },
+      US: { code: '+1', operator: 'AT&T Prepaid', rate: 1, currency: 'USD', placeholder: '202 555 0143', flag: '🇺🇸' },
+      GB: { code: '+44', operator: 'EE / Vodafone UK', rate: 0.79, currency: 'GBP', placeholder: '7700 900123', flag: '🇬🇧' }
+    };
+
+    const i18n = {
+      EN: {
+        nav_topup: 'Send top-up', nav_countries: 'Countries', nav_promos: 'Promotions',
+        nav_giftcards: 'Gift cards', nav_help: 'Help', nav_signin: 'Sign In', nav_cta: 'Send top-up',
+        hero_title: 'The fastest way to send mobile top-up worldwide',
+        hero_sub: '99% of mobile recharges sent online with Ding arrive in 3 seconds. Keep loved ones connected across 700+ networks globally.'
+      },
+      AM: {
+        nav_topup: 'ካርድ ላክ', nav_countries: 'አገሮች', nav_promos: 'ቅናሾች',
+        nav_giftcards: 'የስጦታ ካርድ', nav_help: 'እገዛ', nav_signin: 'ግባ', nav_cta: 'አሁን ላክ',
+        hero_title: 'በዓለም ዙሪያ የሞባይል ካርድ በፍጥነት የሚላክበት መንገድ',
+        hero_sub: 'በDing የሚላኩ 99% የሞባይል ካርዶች በ3 ሰከንድ ውስጥ ይደርሳሉ። ከ700+ ኔትወርኮች ጋር በቀላሉ ይገናኙ።'
+      },
+      ES: {
+        nav_topup: 'Enviar recarga', nav_countries: 'Países', nav_promos: 'Promociones',
+        nav_giftcards: 'Tarjetas regalo', nav_help: 'Ayuda', nav_signin: 'Iniciar sesión', nav_cta: 'Enviar recarga',
+        hero_title: 'La forma más rápida de enviar recargas al mundo',
+        hero_sub: 'El 99% de las recargas enviadas con Ding llegan en 3 segundos.'
+      },
+      FR: {
+        nav_topup: 'Envoyer recharge', nav_countries: 'Pays', nav_promos: 'Promotions',
+        nav_giftcards: 'Cartes cadeaux', nav_help: 'Aide', nav_signin: 'Connexion', nav_cta: 'Envoyer',
+        hero_title: 'Le moyen le plus rapide d’envoyer une recharge mobile',
+        hero_sub: '99% des recharges envoyées avec Ding arrivent en 3 secondes.'
+      },
+      AR: {
+        nav_topup: 'إرسال رصيد', nav_countries: 'الدول', nav_promos: 'العروض',
+        nav_giftcards: 'بطاقات الهدايا', nav_help: 'المساعدة', nav_signin: 'تسجيل الدخول', nav_cta: 'أرسل الآن',
+        hero_title: 'أسرع طريقة لإرسال رصيد الهاتف حول العالم',
+        hero_sub: '99% من عمليات الشحن عبر Ding تصل خلال 3 ثوانٍ فقط.'
+      }
+    };
+
+    let selectedCountry = 'ET';
+    let selectedUsd = 10;
+    let selectedPay = 'Visa / Card';
+    let selectedProduct = 'topup';
+    let currentRegion = 'all';
+
+    const countrySelect = document.getElementById('country-select');
+    const dialPrefix = document.getElementById('dial-code-prefix');
+    const phoneInput = document.getElementById('phone-input');
+    const operatorPill = document.getElementById('operator-pill');
+    const localPreview = document.getElementById('local-preview');
+    const sendBtnText = document.getElementById('send-btn-text');
+
+    let currentView = 'home';
+    const viewHistory = [];
+
+    // View Router
+    function showView(viewName, scrollTargetId, isBack) {
+      if (!isBack && viewName && viewName !== currentView) {
+        viewHistory.push(currentView);
+      }
+      currentView = viewName || 'home';
+      document.querySelectorAll('.app-view').forEach((v) => v.setAttribute('hidden', ''));
+      const target = document.getElementById('view-' + currentView);
+      if (target) target.removeAttribute('hidden');
+
+      document.querySelectorAll('header nav .nav-view-btn').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-view') === currentView;
+        if (isMatch) {
+          btn.classList.add('text-ding-lime');
+          btn.classList.remove('text-light-on-primary-container');
+        } else {
+          btn.classList.remove('text-ding-lime');
+          btn.classList.add('text-light-on-primary-container');
+        }
+      });
+
+      if (scrollTargetId) {
+        const el = document.getElementById(scrollTargetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    document.querySelectorAll('.nav-view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showView(btn.getAttribute('data-view'), btn.getAttribute('data-scroll'));
+      });
+    });
+
+    document.querySelectorAll('.back-nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const prev = viewHistory.pop() || 'home';
+        showView(prev, null, true);
+      });
+    });
+
+    // Language Switcher
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      const dict = i18n[e.target.value] || i18n.EN;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    });
+
+    const flagSvgs = {
+      ET: `<svg class="w-7 h-5 rounded-sm shrink-0 border border-black/10" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="28" height="6.67" fill="#078930"/><rect y="6.67" width="28" height="6.66" fill="#FCDD09"/><rect y="13.33" width="28" height="6.67" fill="#DA121A"/><circle cx="14" cy="10" r="4.2" fill="#0F47AF"/><polygon points="14,6.6 14.9,9.2 17.6,9.2 15.4,10.8 16.2,13.4 14,11.8 11.8,13.4 12.6,10.8 10.4,9.2 13.1,9.2" fill="#FCDD09"/></svg>`,
+      MX: `<svg class="w-7 h-5 rounded-sm shrink-0 border border-black/10" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="9.33" height="20" fill="#006847"/><rect x="9.33" width="9.34" height="20" fill="#FFFFFF"/><rect x="18.67" width="9.33" height="20" fill="#CE1126"/><circle cx="14" cy="10" r="2.2" fill="#8C6239"/></svg>`,
+      IN: `<svg class="w-7 h-5 rounded-sm shrink-0 border border-black/10" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="28" height="6.67" fill="#FF9933"/><rect y="6.67" width="28" height="6.66" fill="#FFFFFF"/><rect y="13.33" width="28" height="6.67" fill="#138808"/><circle cx="14" cy="10" r="2.4" stroke="#000080" stroke-width="1"/></svg>`,
+      PH: `<svg class="w-7 h-5 rounded-sm shrink-0 border border-black/10" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="28" height="10" fill="#0038A8"/><rect y="10" width="28" height="10" fill="#CE1126"/><polygon points="0,0 13,10 0,20" fill="#FFFFFF"/><circle cx="4.8" cy="10" r="2.1" fill="#FCD116"/></svg>`,
+      SD: `<svg class="w-7 h-5 rounded-sm shrink-0 border border-black/10" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="28" height="6.67" fill="#D21034"/><rect y="6.67" width="28" height="6.66" fill="#FFFFFF"/><rect y="13.33" width="28" height="6.67" fill="#000000"/><polygon points="0,0 11,10 0,20" fill="#007229"/></svg>`,
+      EG: `<svg class="w-7 h-5 rounded-sm shrink-0 border border-black/10" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="28" height="6.67" fill="#CE1126"/><rect y="6.67" width="28" height="6.66" fill="#FFFFFF"/><rect y="13.33" width="28" height="6.67" fill="#000000"/><circle cx="14" cy="10" r="1.8" fill="#C09300"/></svg>`,
+      NG: `<svg class="w-7 h-5 rounded-sm shrink-0 border border-black/10" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="9.33" height="20" fill="#008751"/><rect x="9.33" width="9.34" height="20" fill="#FFFFFF"/><rect x="18.67" width="9.33" height="20" fill="#008751"/></svg>`,
+      US: `<svg class="w-7 h-5 rounded-sm shrink-0 border border-black/10" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="28" height="20" fill="#FFFFFF"/><rect width="28" height="2.8" fill="#B22234"/><rect y="5.6" width="28" height="2.8" fill="#B22234"/><rect y="11.2" width="28" height="2.8" fill="#B22234"/><rect y="16.8" width="28" height="3.2" fill="#B22234"/><rect width="12.5" height="11.2" fill="#3C3B6E"/><circle cx="3.5" cy="3" r="0.8" fill="#FFFFFF"/><circle cx="6.5" cy="3" r="0.8" fill="#FFFFFF"/><circle cx="9.5" cy="3" r="0.8" fill="#FFFFFF"/><circle cx="5" cy="5.6" r="0.8" fill="#FFFFFF"/><circle cx="8" cy="5.6" r="0.8" fill="#FFFFFF"/><circle cx="3.5" cy="8.2" r="0.8" fill="#FFFFFF"/><circle cx="6.5" cy="8.2" r="0.8" fill="#FFFFFF"/><circle cx="9.5" cy="8.2" r="0.8" fill="#FFFFFF"/></svg>`,
+      GB: `<svg class="w-7 h-5 rounded-sm shrink-0 border border-black/10" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="28" height="20" fill="#012169"/><path d="M0 0L28 20M28 0L0 20" stroke="#FFFFFF" stroke-width="3.2"/><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M14 0V20M0 10H28" stroke="#FFFFFF" stroke-width="5"/><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="2.8"/></svg>`
+    };
+
+    document.querySelectorAll('.flag-slot[data-flag]').forEach((slot) => {
+      const code = slot.getAttribute('data-flag');
+      if (flagSvgs[code]) slot.innerHTML = flagSvgs[code];
+    });
+
+    function updateAmounts() {
+      const c = countries[selectedCountry];
+      const flagEl = document.getElementById('selected-flag-svg');
+      if (flagEl && flagSvgs[selectedCountry]) flagEl.innerHTML = flagSvgs[selectedCountry];
+      dialPrefix.textContent = c.code;
+      operatorPill.textContent = selectedProduct === 'esim' ? 'Ding Global eSIM' : selectedProduct === 'giftcards' ? 'Digital Gift Card' : c.operator;
+
+      document.querySelectorAll('.amount-btn').forEach((btn) => {
+        const usd = Number(btn.getAttribute('data-usd'));
+        const localEl = btn.querySelector('.local-amt');
+        if (selectedProduct === 'esim') {
+          localEl.textContent = usd === 5 ? '1 GB · 7d' : usd === 10 ? '3 GB · 15d' : usd === 20 ? '5 GB · 30d' : '10 GB · 30d';
+        } else {
+          const val = Math.round(usd * c.rate).toLocaleString();
+          localEl.textContent = usd === 30 && selectedProduct === 'topup' ? '5 GB Data' : `${val} ${c.currency}`;
+        }
+      });
+
+      const converted = Math.round(selectedUsd * c.rate).toLocaleString();
+      localPreview.textContent = selectedProduct === 'esim'
+        ? `Plan: ${selectedUsd === 5 ? '1 GB' : selectedUsd === 10 ? '3 GB' : selectedUsd === 20 ? '5 GB' : '10 GB'} eSIM`
+        : `Receives ≈ ${converted} ${c.currency}`;
+
+      sendBtnText.textContent = `Continue to Payment · $${selectedUsd}.00`;
+    }
+
+    function pickCountryAndOpenTopup(code) {
+      if (!countries[code]) return;
+      selectedCountry = code;
+      countrySelect.value = code;
+      phoneInput.value = countries[code].placeholder;
+      updateAmounts();
+      showView('home', 'topup-widget');
+    }
+
+    countrySelect.addEventListener('change', (e) => {
+      selectedCountry = e.target.value;
+      phoneInput.value = countries[selectedCountry].placeholder;
+      updateAmounts();
+    });
+
+    document.querySelectorAll('.country-card, .dir-card, .promo-claim-btn').forEach((el) => {
+      el.addEventListener('click', () => {
+        pickCountryAndOpenTopup(el.getAttribute('data-pick-country'));
+      });
+    });
+
+    // Countries Directory Search & Region Filter
+    function filterDirectory() {
+      const q = (document.getElementById('country-search-input').value || '').toLowerCase();
+      document.querySelectorAll('.dir-card').forEach((card) => {
+        const matchRegion = currentRegion === 'all' || card.getAttribute('data-region') === currentRegion;
+        const matchQuery = !q || card.getAttribute('data-search').includes(q);
+        if (matchRegion && matchQuery) card.removeAttribute('hidden');
+        else card.setAttribute('hidden', '');
+      });
+    }
+    document.getElementById('country-search-input').addEventListener('input', filterDirectory);
+    document.querySelectorAll('.region-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentRegion = btn.getAttribute('data-region');
+        document.querySelectorAll('.region-filter-btn').forEach((b) => {
+          b.classList.remove('bg-light-primary', 'text-light-on-primary');
+          b.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+        });
+        btn.classList.add('bg-light-primary', 'text-light-on-primary');
+        btn.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+        filterDirectory();
+      });
+    });
+
+    document.querySelectorAll('.amount-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedUsd = Number(btn.getAttribute('data-usd'));
+        document.querySelectorAll('.amount-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-variant', 'text-light-primary');
+          b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+        btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-variant', 'text-light-primary');
+        updateAmounts();
+      });
+    });
+
+    document.querySelectorAll('.pay-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedPay = btn.getAttribute('data-pay');
+        document.querySelectorAll('.pay-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-variant', 'text-light-primary');
+          b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+        btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-variant', 'text-light-primary');
+      });
+    });
+
+    function switchProductTab(prod) {
+      selectedProduct = prod;
+      document.querySelectorAll('.widget-tab').forEach((t) => {
+        const isTarget = t.getAttribute('data-product') === prod;
+        t.setAttribute('aria-selected', String(isTarget));
+        if (isTarget) {
+          t.classList.add('bg-light-primary', 'text-light-on-primary');
+          t.classList.remove('text-light-on-surface-variant');
+        } else {
+          t.classList.remove('bg-light-primary', 'text-light-on-primary');
+          t.classList.add('text-light-on-surface-variant');
+        }
+      });
+      document.getElementById('widget-heading').textContent =
+        prod === 'topup' ? 'Ready to send a top-up?' : prod === 'giftcards' ? 'Send an instant gift card' : 'Get a global eSIM data plan';
+      updateAmounts();
+    }
+
+    document.querySelectorAll('.widget-tab').forEach((tab) => {
+      tab.addEventListener('click', () => switchProductTab(tab.getAttribute('data-product')));
+    });
+
+    function addTransactionRow(title, txId, amountStr) {
+      const list = document.getElementById('tx-history-list');
+      const row = document.createElement('div');
+      row.className = 'py-gutter-md flex items-center justify-between gap-gutter-md';
+      row.innerHTML = `<div><div class="font-title text-title-md text-light-on-surface">${title}</div><div class="font-mono text-mono-sm text-light-on-surface-variant">${txId} · Delivered instantly</div></div><span class="font-headline text-title-md text-light-primary tabular-nums">${amountStr}</span>`;
+      list.prepend(row);
+    }
+
+    // Card formatting, brand detection & Bybit-style Live Virtual Card preview
+    const cardNameInput = document.getElementById('card-name-input');
+    const cardNumberInput = document.getElementById('card-number-input');
+    const cardExpiryInput = document.getElementById('card-expiry-input');
+    const cardBrandLabel = document.getElementById('card-brand-label');
+    const previewCardNumber = document.getElementById('preview-card-number');
+    const previewCardName = document.getElementById('preview-card-name');
+    const previewCardExpiry = document.getElementById('preview-card-expiry');
+    const previewCardBrandSvg = document.getElementById('preview-card-brand-svg');
+
+    const cardBrandSvgs = {
+      VISA: `<svg class="h-6 w-auto" viewBox="0 0 64 24" fill="none" aria-hidden="true"><text x="0" y="18" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" letter-spacing="1">VISA</text></svg>`,
+      MASTERCARD: `<svg class="h-6 w-auto" viewBox="0 0 40 24" fill="none" aria-hidden="true"><circle cx="14" cy="12" r="9" fill="#EB001B" fill-opacity="0.92"/><circle cx="26" cy="12" r="9" fill="#F79E1B" fill-opacity="0.92"/></svg>`,
+      AMEX: `<svg class="h-6 w-auto" viewBox="0 0 64 24" fill="none" aria-hidden="true"><rect width="64" height="24" rx="4" fill="#2E77BC"/><text x="8" y="16.5" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12" letter-spacing="1">AMEX</text></svg>`
+    };
+
+    cardNameInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      previewCardName.textContent = val ? val.toUpperCase() : 'MUKERA';
+    });
+
+    cardNumberInput.addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+      const formatted = digits.replace(/(.{4})/g, '$1 ').trim();
+      e.target.value = formatted;
+
+      if (!digits) {
+        previewCardNumber.textContent = '4532 •••• •••• 9010';
+      } else {
+        const padded = digits.padEnd(16, '•');
+        previewCardNumber.textContent = padded.replace(/(.{4})/g, '$1 ').trim();
+      }
+
+      if (digits.startsWith('4')) {
+        cardBrandLabel.textContent = 'VISA';
+        previewCardBrandSvg.innerHTML = cardBrandSvgs.VISA;
+      } else if (digits.startsWith('5') || digits.startsWith('2')) {
+        cardBrandLabel.textContent = 'MASTERCARD';
+        previewCardBrandSvg.innerHTML = cardBrandSvgs.MASTERCARD;
+      } else if (digits.startsWith('3')) {
+        cardBrandLabel.textContent = 'AMEX';
+        previewCardBrandSvg.innerHTML = cardBrandSvgs.AMEX;
+      } else {
+        cardBrandLabel.textContent = 'VISA / MC / AMEX';
+        previewCardBrandSvg.innerHTML = cardBrandSvgs.VISA;
+      }
+    });
+
+    cardExpiryInput.addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+      const formatted = digits.length > 2 ? digits.slice(0, 2) + '/' + digits.slice(2) : digits;
+      e.target.value = formatted;
+      previewCardExpiry.textContent = formatted || '12/28';
+    });
+
+    // Step 3 -> Step 4: Open Card / Payment Checkout
+    document.getElementById('send-topup-btn').addEventListener('click', () => {
+      const c = countries[selectedCountry];
+      const num = phoneInput.value.trim() || c.placeholder;
+      const converted = Math.round(selectedUsd * c.rate).toLocaleString();
+
+      const checkoutFlagEl = document.getElementById('checkout-summary-flag');
+      if (checkoutFlagEl && flagSvgs[selectedCountry]) checkoutFlagEl.innerHTML = flagSvgs[selectedCountry];
+      document.getElementById('checkout-summary-target').textContent = `${c.code} ${num}`;
+      document.getElementById('checkout-summary-operator').textContent =
+        selectedProduct === 'esim' ? 'Ding Global eSIM' : `${c.operator} · ${converted} ${c.currency}`;
+      document.getElementById('checkout-summary-total').textContent = `$${selectedUsd}.00`;
+      document.getElementById('checkout-method-badge').textContent = selectedPay;
+      document.getElementById('confirm-pay-text').textContent = `Pay $${selectedUsd}.00 & Send Top-Up`;
+      document.getElementById('card-error-msg').setAttribute('hidden', '');
+
+      if (selectedPay === 'Visa / Card') {
+        document.getElementById('card-fields-container').removeAttribute('hidden');
+        document.getElementById('wallet-fields-container').setAttribute('hidden', '');
+      } else {
+        document.getElementById('card-fields-container').setAttribute('hidden', '');
+        document.getElementById('wallet-fields-container').removeAttribute('hidden');
+        document.getElementById('wallet-fields-text').textContent = `Authorize $${selectedUsd}.00 instant payment via ${selectedPay}.`;
+      }
+
+      document.getElementById('widget-form-view').setAttribute('hidden', '');
+      document.getElementById('widget-checkout-view').removeAttribute('hidden');
+    });
+
+    document.getElementById('back-to-form-btn').addEventListener('click', () => {
+      document.getElementById('widget-checkout-view').setAttribute('hidden', '');
+      document.getElementById('widget-form-view').removeAttribute('hidden');
+    });
+
+    // Step 4 -> Receipt: Validate Card & Deliver Top-Up
+    document.getElementById('confirm-pay-btn').addEventListener('click', () => {
+      const errEl = document.getElementById('card-error-msg');
+      let paySummary = selectedPay;
+
+      if (selectedPay === 'Visa / Card') {
+        const holder = document.getElementById('card-name-input').value.trim();
+        const digits = cardNumberInput.value.replace(/\D/g, '');
+        const exp = cardExpiryInput.value.trim();
+        const cvv = document.getElementById('card-cvv-input').value.trim();
+        if (!holder || digits.length < 13 || exp.length < 5 || cvv.length < 3) {
+          errEl.removeAttribute('hidden');
+          return;
+        }
+        errEl.setAttribute('hidden', '');
+        paySummary = `${cardBrandLabel.textContent} •••• ${digits.slice(-4)}`;
+      }
+
+      const c = countries[selectedCountry];
+      const num = phoneInput.value.trim() || c.placeholder;
+      const converted = Math.round(selectedUsd * c.rate).toLocaleString();
+      const txId = 'DNG-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('widget-checkout-view').setAttribute('hidden', '');
+      document.getElementById('widget-receipt-view').removeAttribute('hidden');
+      document.getElementById('receipt-desc').textContent =
+        `$${selectedUsd}.00 (${converted} ${c.currency}) has been delivered to ${c.code} ${num} via ${c.operator}.`;
+      document.getElementById('receipt-tx').textContent = txId;
+      document.getElementById('receipt-pay').textContent = paySummary;
+      addTransactionRow(`${selectedCountry} · ${c.code} ${num} · ${c.operator}`, txId, `$${selectedUsd}.00`);
+    });
+
+    document.getElementById('receipt-back-btn').addEventListener('click', () => {
+      document.getElementById('widget-receipt-view').setAttribute('hidden', '');
+      document.getElementById('widget-checkout-view').removeAttribute('hidden');
+    });
+
+    document.getElementById('reset-widget-btn').addEventListener('click', () => {
+      document.getElementById('widget-receipt-view').setAttribute('hidden', '');
+      document.getElementById('widget-form-view').removeAttribute('hidden');
+    });
+
+    // Gift cards & eSIM views
+    document.querySelectorAll('.buy-giftcard-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-giftcard');
+        const code = 'DNG-GIFT-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('giftcard-confirm-text').textContent = `${name} is ready!`;
+        document.getElementById('giftcard-code').textContent = code;
+        document.getElementById('giftcard-confirmation').removeAttribute('hidden');
+        addTransactionRow(name, code, 'Instant');
+      });
+    });
+
+    document.querySelectorAll('.buy-esim-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const plan = btn.getAttribute('data-esim');
+        document.getElementById('esim-confirm-text').textContent = `${plan} activated! Scan QR to install.`;
+        document.getElementById('esim-confirmation').removeAttribute('hidden');
+        addTransactionRow(plan, 'ESIM-' + Math.floor(1000 + Math.random() * 9000), 'Active');
+      });
+    });
+
+    // Help status & live chat
+    document.getElementById('check-status-btn').addEventListener('click', () => {
+      const val = document.getElementById('status-tx-input').value.trim() || 'DNG-984210';
+      document.getElementById('status-result').textContent = `Status for ${val}: Delivered in 2.4 seconds (Confirmed by carrier).`;
+    });
+
+    document.getElementById('chat-send-btn').addEventListener('click', () => {
+      const input = document.getElementById('chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      const box = document.getElementById('chat-messages');
+      const userLine = document.createElement('div');
+      userLine.className = 'font-body text-body-md text-light-primary';
+      userLine.innerHTML = `<strong>You:</strong> ${msg}`;
+      box.appendChild(userLine);
+      input.value = '';
+      const botLine = document.createElement('div');
+      botLine.className = 'font-body text-body-md text-light-on-surface';
+      botLine.innerHTML = `<strong>Ding Support:</strong> Thanks! We received "${msg}". All carriers are operating normally with 3-second delivery.`;
+      box.appendChild(botLine);
+      box.scrollTop = box.scrollHeight;
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        btn.querySelector('.material-symbols-outlined').textContent = expanded ? 'expand_more' : 'expand_less';
+        if (expanded) panel.setAttribute('hidden', '');
+        else panel.removeAttribute('hidden');
+      });
+    });
+
+    // Sign in / Sign up modal -> activates My Account view
+    const modal = document.getElementById('signin-modal');
+    function completeSignIn(displayLabel, subLabel) {
+      document.getElementById('account-user-email').textContent = `${subLabel} · dingVIP Member (125 pts)`;
+      document.getElementById('account-nav-label').textContent = displayLabel;
+      document.getElementById('open-signin-btn').setAttribute('hidden', '');
+      document.getElementById('account-nav-btn').removeAttribute('hidden');
+      modal.setAttribute('hidden', '');
+      showView('account');
+    }
+
+    document.getElementById('open-signin-btn').addEventListener('click', () => modal.removeAttribute('hidden'));
+    document.getElementById('close-signin-btn').addEventListener('click', () => modal.setAttribute('hidden', ''));
+
+    document.querySelectorAll('.auth-mode-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const mode = tab.getAttribute('data-auth-mode');
+        document.querySelectorAll('.auth-mode-tab').forEach((t) => {
+          const active = t.getAttribute('data-auth-mode') === mode;
+          t.classList.toggle('bg-light-primary', active);
+          t.classList.toggle('text-light-on-primary', active);
+          t.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        document.getElementById('auth-modal-title').textContent = mode === 'signup' ? 'Create your Ding account' : 'Sign in to Ding';
+        document.getElementById('auth-modal-sub').textContent = mode === 'signup'
+          ? 'Sign up instantly with Google, Apple, Facebook, or email.'
+          : 'Choose a quick sign-in method or use your email.';
+      });
+    });
+
+    document.querySelectorAll('.social-auth-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const provider = btn.getAttribute('data-provider');
+        const label = provider === 'Google' ? 'Google User' : provider === 'Apple' ? 'Apple ID' : 'Facebook User';
+        completeSignIn(label, `Signed in with ${provider}`);
+      });
+    });
+
+    document.getElementById('signin-submit-btn').addEventListener('click', () => {
+      const email = document.getElementById('signin-email-input').value.trim() || 'mukera@ding.com';
+      completeSignIn(email.split('@')[0], `Signed in as ${email}`);
+    });
+
+    updateAmounts();
+  </script>
+
+
+</body></html>

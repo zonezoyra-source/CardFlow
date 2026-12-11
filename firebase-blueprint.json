@@ -1,0 +1,319 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Mukera user profile storing private account details, language preference, and VIP points.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "User email address (PII restricted to owner)."
+        },
+        "vipPoints": {
+          "type": "integer",
+          "description": "Accumulated Mukera VIP loyalty points."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["EN", "AM", "ES", "FR", "AR"],
+          "description": "Preferred UI language."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "vipPoints", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Immutable record of a completed mobile top-up, digital gift card, or eSIM activation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique transaction reference ID (e.g. DNG-984210)."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "productType": {
+          "type": "string",
+          "enum": ["topup", "giftcard", "esim"],
+          "description": "Type of purchased product."
+        },
+        "countryCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4,
+          "description": "ISO country code or GL for global."
+        },
+        "recipientTarget": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Recipient phone number or product target."
+        },
+        "operatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Carrier or provider name."
+        },
+        "amountUsd": {
+          "type": "number",
+          "description": "Order total in USD."
+        },
+        "localValueDisplay": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Formatted local credit or data bundle value."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Masked payment method label."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["delivered", "active"],
+          "description": "Terminal delivery status."
+        },
+        "deliveryCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Carrier confirmation code, gift card code, or eSIM LPA string."
+        },
+        "promoApplied": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Applied promotional bonus label, or empty string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of transaction creation."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "productType",
+        "countryCode",
+        "recipientTarget",
+        "operatorName",
+        "amountUsd",
+        "localValueDisplay",
+        "paymentMethod",
+        "status",
+        "deliveryCode",
+        "promoApplied",
+        "createdAt"
+      ]
+    },
+    "SavedContact": {
+      "title": "SavedContact",
+      "description": "Saved recipient phone number for 1-click repeat top-ups.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "countryCode": {
+          "type": "string",
+          "enum": ["ET", "MX", "IN", "PH", "SD", "EG", "NG", "US", "GB"]
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "operatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "label", "countryCode", "phoneNumber", "operatorName", "createdAt", "updatedAt"]
+    },
+    "AutoTopUpSchedule": {
+      "title": "AutoTopUpSchedule",
+      "description": "Recurring automated top-up schedule every 7, 14, or 30 days.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "countryCode": {
+          "type": "string",
+          "enum": ["ET", "MX", "IN", "PH", "SD", "EG", "NG", "US", "GB"]
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "operatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "amountUsd": {
+          "type": "number"
+        },
+        "frequencyDays": {
+          "type": "integer",
+          "enum": [7, 14, 30]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "recipientLabel",
+        "countryCode",
+        "phoneNumber",
+        "operatorName",
+        "amountUsd",
+        "frequencyDays",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Persisted support chat message belonging to a specific user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["user", "support"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "sender", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile containing PII (email) and loyalty VIP points."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Immutable ledger of top-ups, gift cards, and eSIM activations owned by userId."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/SavedContact" },
+      "description": "Saved recipient contacts owned by userId."
+    },
+    "/users/{userId}/autoTopUps/{scheduleId}": {
+      "schema": { "$ref": "#/entities/AutoTopUpSchedule" },
+      "description": "Recurring auto top-up schedules owned by userId."
+    },
+    "/users/{userId}/supportMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Support chat history owned by userId."
+    }
+  }
+}

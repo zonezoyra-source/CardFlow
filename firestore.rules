@@ -1,0 +1,287 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------------------------------------------------------
+    // Global Primitives
+    // ---------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCountryCode(code) {
+      return code is string && code in ['ET', 'MX', 'IN', 'PH', 'SD', 'EG', 'NG', 'US', 'GB'];
+    }
+
+    function isValidLanguage(lang) {
+      return lang is string && lang in ['EN', 'AM', 'ES', 'FR', 'AR'];
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // ---------------------------------------------------------
+    // Validation Blueprints (Anti-Update-Gap)
+    // ---------------------------------------------------------
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'vipPoints', 'preferredLanguage', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'vipPoints', 'preferredLanguage', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.vipPoints is int && data.vipPoints >= 0 && data.vipPoints <= 1000000
+        && isValidLanguage(data.preferredLanguage)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTransaction(data, userId, txId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'productType', 'countryCode', 'recipientTarget',
+          'operatorName', 'amountUsd', 'localValueDisplay', 'paymentMethod',
+          'status', 'deliveryCode', 'promoApplied', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'productType', 'countryCode', 'recipientTarget',
+          'operatorName', 'amountUsd', 'localValueDisplay', 'paymentMethod',
+          'status', 'deliveryCode', 'promoApplied', 'createdAt'
+        ])
+        && data.id is string && data.id == txId && data.id.size() >= 3 && data.id.size() <= 40 && isValidId(data.id)
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.productType is string && data.productType in ['topup', 'giftcard', 'esim']
+        && data.countryCode is string && data.countryCode.size() >= 2 && data.countryCode.size() <= 4
+        && data.recipientTarget is string && data.recipientTarget.size() >= 1 && data.recipientTarget.size() <= 60
+        && data.operatorName is string && data.operatorName.size() >= 1 && data.operatorName.size() <= 60
+        && data.amountUsd is number && data.amountUsd > 0 && data.amountUsd <= 500
+        && data.localValueDisplay is string && data.localValueDisplay.size() >= 1 && data.localValueDisplay.size() <= 40
+        && data.paymentMethod is string && data.paymentMethod.size() >= 1 && data.paymentMethod.size() <= 40
+        && data.status is string && data.status in ['delivered', 'active']
+        && data.deliveryCode is string && data.deliveryCode.size() >= 1 && data.deliveryCode.size() <= 80
+        && data.promoApplied is string && data.promoApplied.size() <= 60
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSavedContact(data, userId, contactId) {
+      return data.keys().hasAll(['id', 'userId', 'label', 'countryCode', 'phoneNumber', 'operatorName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'userId', 'label', 'countryCode', 'phoneNumber', 'operatorName', 'createdAt', 'updatedAt'])
+        && data.id is string && data.id == contactId && data.id.size() >= 1 && data.id.size() <= 64 && isValidId(data.id)
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 60
+        && isValidCountryCode(data.countryCode)
+        && data.phoneNumber is string && data.phoneNumber.size() >= 4 && data.phoneNumber.size() <= 30
+        && data.operatorName is string && data.operatorName.size() >= 1 && data.operatorName.size() <= 60
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAutoTopUp(data, userId, scheduleId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'recipientLabel', 'countryCode', 'phoneNumber',
+          'operatorName', 'amountUsd', 'frequencyDays', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'recipientLabel', 'countryCode', 'phoneNumber',
+          'operatorName', 'amountUsd', 'frequencyDays', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == scheduleId && data.id.size() >= 1 && data.id.size() <= 64 && isValidId(data.id)
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.recipientLabel is string && data.recipientLabel.size() >= 1 && data.recipientLabel.size() <= 60
+        && isValidCountryCode(data.countryCode)
+        && data.phoneNumber is string && data.phoneNumber.size() >= 4 && data.phoneNumber.size() <= 30
+        && data.operatorName is string && data.operatorName.size() >= 1 && data.operatorName.size() <= 60
+        && data.amountUsd is number && data.amountUsd > 0 && data.amountUsd <= 500
+        && data.frequencyDays is int && data.frequencyDays in [7, 14, 30]
+        && data.status is string && data.status in ['active', 'paused']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSupportMessage(data, userId, messageId) {
+      return data.keys().hasAll(['id', 'userId', 'sender', 'text', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'sender', 'text', 'createdAt'])
+        && data.id is string && data.id == messageId && data.id.size() >= 1 && data.id.size() <= 64 && isValidId(data.id)
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.sender is string && data.sender in ['user', 'support']
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 500
+        && data.createdAt is timestamp;
+    }
+
+    // ---------------------------------------------------------
+    // Collection: /users/{userId}
+    // ---------------------------------------------------------
+    match /users/{userId} {
+      // PII isolated strictly to the account owner
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().vipPoints == 125
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Update display name or language preference
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLanguage', 'updatedAt'])
+          // Action 2: Award VIP points after completing an order (+15 pts max per action)
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['vipPoints', 'updatedAt'])
+            && incoming().vipPoints >= existing().vipPoints
+            && incoming().vipPoints <= existing().vipPoints + 15
+          )
+        );
+
+      allow delete: if false;
+
+      // ---------------------------------------------------------
+      // Subcollection: /users/{userId}/transactions/{txId}
+      // ---------------------------------------------------------
+      match /transactions/{txId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(txId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(txId)
+          && isValidTransaction(incoming(), userId, txId)
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+
+        // Terminal ledger records cannot be modified or deleted by clients
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // ---------------------------------------------------------
+      // Subcollection: /users/{userId}/contacts/{contactId}
+      // ---------------------------------------------------------
+      match /contacts/{contactId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(contactId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(contactId)
+          && isValidSavedContact(incoming(), userId, contactId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(contactId)
+          && isValidSavedContact(incoming(), userId, contactId)
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'countryCode', 'phoneNumber', 'operatorName', 'updatedAt'])
+          && parentUserExists(userId);
+
+        allow delete: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(contactId)
+          && parentUserExists(userId);
+      }
+
+      // ---------------------------------------------------------
+      // Subcollection: /users/{userId}/autoTopUps/{scheduleId}
+      // ---------------------------------------------------------
+      match /autoTopUps/{scheduleId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(scheduleId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(scheduleId)
+          && isValidAutoTopUp(incoming(), userId, scheduleId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(scheduleId)
+          && isValidAutoTopUp(incoming(), userId, scheduleId)
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action 1: Toggle active/paused status
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            // Action 2: Adjust schedule amount or frequency
+            || incoming().diff(existing()).affectedKeys().hasOnly(['amountUsd', 'frequencyDays', 'updatedAt'])
+          )
+          && parentUserExists(userId);
+
+        allow delete: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(scheduleId)
+          && parentUserExists(userId);
+      }
+
+      // ---------------------------------------------------------
+      // Subcollection: /users/{userId}/supportMessages/{messageId}
+      // ---------------------------------------------------------
+      match /supportMessages/{messageId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(messageId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(messageId)
+          && isValidSupportMessage(incoming(), userId, messageId)
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}
